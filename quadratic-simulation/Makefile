@@ -6,11 +6,14 @@ BUILDFLAGS := -O2 -flto=thin
 DEVFLAGS := -g
 LIBFLAGS := -I..
 
+# Ajout des bibliothèques nécessaires pour Raylib (Linux)
+LDFLAGS := -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
+
 SRC := $(wildcard ../lib/*.cpp) main.cpp
 TARGET := quadratic-simulation
 
 build:
-	$(CC) $(CFLAGS) $(LIBFLAGS) $(BUILDFLAGS) $(SRC) -o $(TARGET)
+	$(CC) $(CFLAGS) $(LIBFLAGS) $(BUILDFLAGS) $(SRC) $(LDFLAGS) -o $(TARGET)
 
 dev:
-	$(CC) $(CFLAGS) $(LIBFLAGS) $(DEVFLAGS) $(SRC) -o $(TARGET)
+	$(CC) $(CFLAGS) $(LIBFLAGS) $(DEVFLAGS) $(SRC) $(LDFLAGS) -o $(TARGET)
