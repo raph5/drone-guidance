@@ -32,13 +32,13 @@ using f64 = double;
 
 // Isn't signal safe
 [[noreturn]]
-void panic(const std::string& msg,
-           const char* file = __builtin_FILE(),
+void panic(const std::string &msg,
+           const char *file = __builtin_FILE(),
            int line         = __builtin_LINE(),
-           const char* func = __builtin_FUNCTION());
+           const char *func = __builtin_FUNCTION());
 
 // Isn't signal safe
 void assert(bool test,
-            const char* file = __builtin_FILE(),
+            const char *file = __builtin_FILE(),
             int line         = __builtin_LINE(),
-            const char* func = __builtin_FUNCTION());
+            const char *func = __builtin_FUNCTION());
