@@ -86,25 +86,25 @@ void bin_write_u8(u8 n, u8 *bin) {
 
 void bin_write_u16(u16 n, u8 *bin) {
   bin[1] = u8(n);
-  bin[0] = u8(n << 8);
+  bin[0] = u8(n >> 8);
 }
 
 void bin_write_u32(u32 n, u8 *bin) {
   bin[3] = u8(n);
-  bin[2] = u8(n << 8);
-  bin[1] = u8(n << 16);
-  bin[0] = u8(n << 24);
+  bin[2] = u8(n >> 8);
+  bin[1] = u8(n >> 16);
+  bin[0] = u8(n >> 24);
 }
 
 void bin_write_u64(u64 n, u8 *bin) {
   bin[7] = u8(n);
-  bin[6] = u8(n << 8);
-  bin[5] = u8(n << 16);
-  bin[4] = u8(n << 24);
-  bin[3] = u8(n << 32);
-  bin[2] = u8(n << 40);
-  bin[1] = u8(n << 48);
-  bin[0] = u8(n << 56);
+  bin[6] = u8(n >> 8);
+  bin[5] = u8(n >> 16);
+  bin[4] = u8(n >> 24);
+  bin[3] = u8(n >> 32);
+  bin[2] = u8(n >> 40);
+  bin[1] = u8(n >> 48);
+  bin[0] = u8(n >> 56);
 }
 
 void bin_write_f32(f32 x, u8 *bin) {

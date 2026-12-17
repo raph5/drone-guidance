@@ -1,18 +1,18 @@
 #include "lib/base.hpp"
 #include "lib/flight.hpp"
-#include "lib/view.hpp"
 
 #include <cmath>
+#include <iostream>
 
 int main(void) {
-  flight::Flight test_flight;
-  test_flight.sample_rate = 10.0; // 10 Hz volontairement bas pour tester le lissage
+  flight::Flight flight;
+  flight.sample_rate = 10.0; // 10 Hz volontairement bas pour tester le lissage
 
   const int duration_sec = 8;
-  const int total_samples = static_cast<int>(test_flight.sample_rate * duration_sec);
+  const int total_samples = static_cast<int>(flight.sample_rate * duration_sec);
 
   for (int i = 0; i <= total_samples; ++i) {
-    const f64 t = static_cast<f64>(i) / test_flight.sample_rate;
+    const f64 t = static_cast<f64>(i) / flight.sample_rate;
     const f64 angle = t * 1.5;
 
     flight::State s{};
@@ -31,9 +31,13 @@ int main(void) {
     const Quat q_roll{std::cos(roll * 0.5), std::sin(roll * 0.5), 0.0, 0.0};
     s.q = q_yaw * q_roll;
 
-    test_flight.sample.push_back(s);
+    flight.sample.push_back(s);
   }
 
-  flight::visualize(test_flight);
+  bool success = flight::store_stream(std::cout, flight);
+  if (!success) {
+    std::cerr << "Impossible to store flight data to standard output" << std::endl;
+    return 1;
+  }
   return 0;
 }

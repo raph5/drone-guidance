@@ -1,14 +1,10 @@
-#include "lib/view.hpp"
+#include "lib/flight.hpp"
+#include "lib/math.hpp"
 
-#include <cmath>
-#include <cstdio>
+#include <iostream>
 
 #include "raylib.h"
 #include "raymath.h"
-
-namespace flight {
-
-namespace {
 
 Vector3 to_raylib_pos(const Vec3& p) {
   return Vector3{
@@ -62,14 +58,21 @@ void draw_drone(Vector3 pos, Quaternion rot, f32 arm_length, f32 rotor_radius) {
   }
 }
 
-}  // namespace
+struct ViewerConfig {
+  int window_width  = 1280;
+  int window_height = 720;
+  f32 arm_length    = 0.6f;
+  f32 rotor_radius  = 0.14f;
+  bool loop         = true;
+};
 
-void visualize(const Flight& flight, const ViewerConfig& config) {
+void visualize(const flight::Flight& flight, const ViewerConfig& config = ViewerConfig{}) {
   if (flight.sample.empty()) {
     panic("Impossible d'afficher un vol vide (0 échantillons).");
   }
   assert(flight.sample_rate > 0.0);
 
+  SetTraceLogLevel(LOG_ERROR); 
   InitWindow(config.window_width, config.window_height, "Visualisation Trajectoire Drone");
   SetTargetFPS(60);
 
@@ -161,4 +164,14 @@ void visualize(const Flight& flight, const ViewerConfig& config) {
   CloseWindow();
 }
 
-}  // namespace flight
+int main(void) {
+  bool success;
+  flight::Flight flight = flight::load_stream(std::cin, success);
+  if (!success) {
+    std::cerr << "Impossible to load flight data from standard input" << std::endl;
+    return 1;
+  }
+
+  visualize(flight);
+  return 0;
+}

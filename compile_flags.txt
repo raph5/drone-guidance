@@ -2,3 +2,4 @@
 -std=c++11
 -Wall
 -Wextra
+-Ideps/raylib-6.2_linux_amd64/include
