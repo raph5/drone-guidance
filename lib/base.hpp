@@ -48,30 +48,18 @@ void assert(bool test,
 /* Binary store and load                                                      */
 /******************************************************************************/
 
-void bin_read_bytes(u8 *out, u64 out_len, u8 *&bin, u64 &bin_len, bool &success);
+void bin_read_bytes(u8 *out, u64 out_len, u8 *bin);
+u8 bin_read_u8(u8 *bin);    // Big endian
+u16 bin_read_u16(u8 *bin);  // Big endian
+u32 bin_read_u32(u8 *bin);  // Big endian
+u64 bin_read_u64(u8 *bin);  // Big endian
+f32 bin_read_f32(u8 *bin);  // Big endian
+f64 bin_read_f64(u8 *bin);  // Big endian
 
-// Little endian
-u8 bin_read_little_u8(u8 *&bin, u64 &bin_len, bool &success);
-u16 bin_read_little_u16(u8 *&bin, u64 &bin_len, bool &success);
-u32 bin_read_little_u32(u8 *&bin, u64 &bin_len, bool &success);
-u64 bin_read_little_u64(u8 *&bin, u64 &bin_len, bool &success);
-
-// Big endian
-u8 bin_read_big_u8(u8 *&bin, u64 &bin_len, bool &success);
-u16 bin_read_big_u16(u8 *&bin, u64 &bin_len, bool &success);
-u32 bin_read_big_u32(u8 *&bin, u64 &bin_len, bool &success);
-u64 bin_read_big_u64(u8 *&bin, u64 &bin_len, bool &success);
-
-bool bin_write_bytes(const u8 *in, u64 in_len, u8 *&bin, u64 &bin_len);
-
-// Little endian
-bool bin_write_little_u8(u8 *&bin, u64 &bin_len, u8 n);
-bool bin_write_little_u16(u8 *&bin, u64 &bin_len, u16 n);
-bool bin_write_little_u32(u8 *&bin, u64 &bin_len, u32 n);
-bool bin_write_little_u64(u8 *&bin, u64 &bin_len, u64 n);
-
-// Big endian
-bool bin_write_big_u8(u8 *&bin, u64 &bin_len, u8 n);
-bool bin_write_big_u16(u8 *&bin, u64 &bin_len, u16 n);
-bool bin_write_big_u32(u8 *&bin, u64 &bin_len, u32 n);
-bool bin_write_big_u64(u8 *&bin, u64 &bin_len, u64 n);
+void bin_write_bytes(const u8 *in, u64 in_len, u8 *bin, u64 &bin_len);
+void bin_write_u8(u8 *bin, u8 n);    // Big endian
+void bin_write_u16(u8 *bin, u16 n);  // Big endian
+void bin_write_u32(u8 *bin, u32 n);  // Big endian
+void bin_write_u64(u8 *bin, u64 n);  // Big endian
+void bin_write_f32(u8 *bin, f32 x);  // Big endian
+void bin_write_f64(u8 *bin, f64 x);  // Big endian
