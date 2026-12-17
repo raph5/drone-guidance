@@ -56,10 +56,10 @@ u64 bin_read_u64(u8 *bin);  // Big endian
 f32 bin_read_f32(u8 *bin);  // Big endian
 f64 bin_read_f64(u8 *bin);  // Big endian
 
-void bin_write_bytes(const u8 *in, u64 in_len, u8 *bin, u64 &bin_len);
-void bin_write_u8(u8 *bin, u8 n);    // Big endian
-void bin_write_u16(u8 *bin, u16 n);  // Big endian
-void bin_write_u32(u8 *bin, u32 n);  // Big endian
-void bin_write_u64(u8 *bin, u64 n);  // Big endian
-void bin_write_f32(u8 *bin, f32 x);  // Big endian
-void bin_write_f64(u8 *bin, f64 x);  // Big endian
+void bin_write_bytes(const u8 *in, u64 in_len, u8 *bin);
+void bin_write_u8(u8 n, u8 *bin);    // Big endian
+void bin_write_u16(u16 n, u8 *bin);  // Big endian
+void bin_write_u32(u32 n, u8 *bin);  // Big endian
+void bin_write_u64(u64 n, u8 *bin);  // Big endian
+void bin_write_f32(f32 x, u8 *bin);  // Big endian
+void bin_write_f64(f64 x, u8 *bin);  // Big endian

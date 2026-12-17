@@ -20,13 +20,13 @@ struct Flight {
 };
 
 // Load serialized flight from istream
-Flight load_stream(std::istream &i, std::error_code &ec);
+Flight load_stream(std::istream &i, bool &success);
 // Load serialized flight from file path
-Flight load(const std::string &path, std::error_code &ec);
+Flight load(const std::string &path, bool &success);
 
 // Store serialized flight to ostream
-std::error_code store_stream(std::ostream &o, const Flight &flight);
+bool store_stream(std::ostream &o, const Flight &flight);
 // Store serialized flight to file path
-std::error_code store(const std::string &path, const Flight &flight);
+bool store(const std::string &path, const Flight &flight);
 
 }  // namespace flight

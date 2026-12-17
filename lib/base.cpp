@@ -80,23 +80,23 @@ void bin_write_bytes(const u8 *in, u64 in_len, u8 *bin) {
   std::memcpy(bin, in, in_len);
 }
 
-void bin_write_u8(u8 *bin, u8 n) {
+void bin_write_u8(u8 n, u8 *bin) {
   bin[0] = n;
 }
 
-void bin_write_u16(u8 *bin, u16 n) {
+void bin_write_u16(u16 n, u8 *bin) {
   bin[1] = u8(n);
   bin[0] = u8(n << 8);
 }
 
-void bin_write_u32(u8 *bin, u32 n) {
+void bin_write_u32(u32 n, u8 *bin) {
   bin[3] = u8(n);
   bin[2] = u8(n << 8);
   bin[1] = u8(n << 16);
   bin[0] = u8(n << 24);
 }
 
-void bin_write_u64(u8 *bin, u64 n) {
+void bin_write_u64(u64 n, u8 *bin) {
   bin[7] = u8(n);
   bin[6] = u8(n << 8);
   bin[5] = u8(n << 16);
@@ -107,14 +107,14 @@ void bin_write_u64(u8 *bin, u64 n) {
   bin[0] = u8(n << 56);
 }
 
-void bin_write_f32(u8 *bin, f32 x) {
+void bin_write_f32(f32 x, u8 *bin) {
   u32 n;
   std::memcpy(&n, &x, 4);
-  bin_write_u32(bin, n);
+  bin_write_u32(n, bin);
 }
 
-void bin_write_f64(u8 *bin, f64 x) {
+void bin_write_f64(f64 x, u8 *bin) {
   u64 n;
   std::memcpy(&n, &x, 8);
-  bin_write_u64(bin, n);
+  bin_write_u64(n, bin);
 }
